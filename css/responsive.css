@@ -1,0 +1,324 @@
+/* ============================================
+   E-LEARN — Responsive Breakpoints
+   ============================================ */
+
+/* ── Tablet (≤ 1024px) ───────────────────────── */
+@media (max-width: 1024px) {
+  :root {
+    --fs-4xl: 2.5rem;
+    --fs-5xl: 3rem;
+  }
+
+  .hero__content {
+    grid-template-columns: 1fr;
+    gap: var(--sp-10);
+  }
+
+  .hero__visual {
+    display: none;
+  }
+
+  .hero__text {
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .hero__actions {
+    justify-content: center;
+  }
+
+  .hero__stats-mini {
+    justify-content: center;
+  }
+
+  .stats-bar__inner {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .catalog__grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+
+  .steps-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--sp-4);
+  }
+
+  .steps-grid::before {
+    display: none;
+  }
+
+  .faq__grid {
+    grid-template-columns: 1fr;
+    gap: var(--sp-8);
+  }
+
+  .faq__info {
+    text-align: center;
+  }
+
+  .footer__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--sp-8);
+  }
+
+  .course-detail__hero-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .course-detail__content {
+    grid-template-columns: 1fr;
+  }
+
+  .course-sidebar {
+    position: static;
+  }
+}
+
+/* ── Mobile (≤ 768px) ────────────────────────── */
+@media (max-width: 768px) {
+  :root {
+    --fs-3xl: 2rem;
+    --fs-4xl: 2.25rem;
+    --fs-5xl: 2.5rem;
+    --sp-20: 3.5rem;
+    --sp-16: 3rem;
+  }
+
+  .section {
+    padding: var(--sp-12) 0;
+  }
+
+  .section__title {
+    font-size: var(--fs-2xl);
+  }
+
+  /* Header mobile */
+  .header__nav {
+    display: none;
+  }
+
+  .wishlist-chip {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .mobile-menu {
+    display: block;
+  }
+
+  /* Hero */
+  .hero {
+    min-height: auto;
+    padding-top: calc(var(--header-height) + var(--sp-12));
+    padding-bottom: var(--sp-12);
+  }
+
+  .hero__badge {
+    font-size: var(--fs-xs);
+  }
+
+  .hero__title {
+    font-size: var(--fs-3xl);
+  }
+
+  .hero__desc {
+    font-size: var(--fs-base);
+  }
+
+  .hero__actions {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero__actions .btn {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .hero__stats-mini {
+    flex-wrap: wrap;
+    gap: var(--sp-4);
+  }
+
+  /* Stats */
+  .stats-bar__inner {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--sp-4);
+    padding: var(--sp-6) var(--sp-4);
+  }
+
+  .stat__number {
+    font-size: var(--fs-2xl);
+  }
+
+  /* Categories */
+  .categories__list {
+    justify-content: flex-start;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: var(--sp-3);
+    scrollbar-width: none;
+  }
+
+  .categories__list::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Catalog */
+  .catalog__toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .about__highlight {
+    grid-template-columns: 1fr;
+    text-align: center;
+    justify-items: center;
+  }
+
+  .about__panel {
+    padding: var(--sp-6);
+  }
+
+  .catalog__toolbar-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .catalog-select {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .catalog__filters {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: var(--sp-2);
+    scrollbar-width: none;
+  }
+
+  .catalog__filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .catalog__grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Steps */
+  .steps-grid {
+    grid-template-columns: 1fr;
+    gap: var(--sp-6);
+  }
+
+  /* CTA Banner */
+  .cta-banner__inner {
+    padding: var(--sp-12) var(--sp-6);
+  }
+
+  .cta-banner__title {
+    font-size: var(--fs-2xl);
+  }
+
+  .cta-banner__form {
+    flex-direction: column;
+  }
+
+  /* Footer */
+  .footer__grid {
+    grid-template-columns: 1fr;
+    gap: var(--sp-8);
+  }
+
+  .footer__brand {
+    text-align: center;
+    align-items: center;
+  }
+
+  .footer__brand p {
+    max-width: 100%;
+  }
+
+  .footer__social {
+    justify-content: center;
+  }
+
+  .footer__col {
+    text-align: center;
+  }
+
+  .footer__newsletter-form {
+    flex-direction: column;
+  }
+
+  .footer__bottom-inner {
+    flex-direction: column;
+    gap: var(--sp-4);
+    text-align: center;
+  }
+
+  .footer__bottom-links {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  /* Course Detail */
+  .course-detail__title {
+    font-size: var(--fs-2xl);
+  }
+
+  .course-detail__meta {
+    gap: var(--sp-3);
+  }
+
+  .related-courses__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Small Mobile (≤ 480px) ──────────────────── */
+@media (max-width: 480px) {
+  :root {
+    --fs-2xl: 1.5rem;
+    --fs-3xl: 1.75rem;
+    --fs-4xl: 2rem;
+    --fs-5xl: 2.25rem;
+  }
+
+  .container {
+    padding: 0 var(--sp-4);
+  }
+
+  .hero__title {
+    font-size: var(--fs-2xl);
+  }
+
+  .hero__stats-mini-num {
+    font-size: var(--fs-lg);
+  }
+
+  .stats-bar__inner {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .testimonial-card {
+    min-width: 280px;
+    padding: var(--sp-6);
+  }
+
+  .catalog__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cta-banner__title {
+    font-size: var(--fs-xl);
+  }
+}

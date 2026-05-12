@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Learnly course details page. Explore curriculum, instructor profile, and student reviews.">
+  <title>Course Details - Learnly</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --ink: #0d0d0d;
+      --ink-soft: #3a3a3a;
+      --ink-muted: #888;
+      --paper: #f5f2eb;
+      --paper-warm: #ede9df;
+      --accent: #c8401a;
+      --rule: rgba(0,0,0,0.12);
+      --ff-serif: 'Playfair Display', Georgia, serif;
+      --ff-sans: 'DM Sans', system-ui, sans-serif;
+      --ff-mono: 'DM Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--ff-sans);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ── SIDE NAV ─────────────────────────────── */
+    .sidenav {
+      position: fixed;
+      top: 0; left: 0;
+      width: 220px; height: 100vh;
+      background: var(--ink);
+      color: var(--paper);
+      display: flex;
+      flex-direction: column;
+      padding: 3rem 2rem;
+      z-index: 100;
+    }
+
+    .sidenav__logo {
+      font-family: var(--ff-serif);
+      font-size: 1.6rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--paper);
+      margin-bottom: 0.25rem;
+    }
+    .sidenav__tagline {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 3rem;
+    }
+
+    .sidenav__links {
+      list-style: none;
+      flex: 1;
+    }
+    .sidenav__links li { margin-bottom: 0.15rem; }
+    .sidenav__links a {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.82rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(245,242,235,0.5);
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      transition: color 0.2s;
+    }
+    .sidenav__links a:hover,
+    .sidenav__links a.active { color: var(--paper); }
+    .sidenav__links a .num {
+      font-family: var(--ff-mono);
+      font-size: 0.65rem;
+      opacity: 0.4;
+      min-width: 1.4rem;
+    }
+
+    .sidenav__bottom {
+      font-size: 0.7rem;
+      color: rgba(245,242,235,0.3);
+      line-height: 1.8;
+    }
+
+    .sidenav__cta {
+      display: inline-block;
+      margin-top: 1.5rem;
+      background: var(--accent);
+      color: #fff;
+      padding: 0.7rem 1.2rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* ── CANVAS ───────────────────────────────── */
+    .canvas { margin-left: 220px; }
+
+    /* ── SHARED ───────────────────────────────── */
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--rule);
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--ink);
+      color: var(--paper);
+      padding: 0.9rem 2rem;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: background 0.2s;
+      cursor: pointer;
+      border: none;
+      font-family: var(--ff-sans);
+      width: 100%;
+      text-align: center;
+    }
+    .btn-primary:hover { background: var(--accent); }
+
+    .btn-ghost {
+      display: inline-block;
+      border: 1px solid var(--ink);
+      background: transparent;
+      color: var(--ink);
+      padding: 0.9rem 2rem;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: all 0.2s;
+      cursor: pointer;
+      font-family: var(--ff-sans);
+      width: 100%;
+      text-align: center;
+    }
+    .btn-ghost:hover { background: var(--ink); color: var(--paper); }
+
+    /* ── HERO BAND ────────────────────────────── */
+    .course-hero {
+      background: var(--ink);
+      color: var(--paper);
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .course-hero__left {
+      padding: 4rem 5rem;
+      border-right: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(245,242,235,0.35);
+      margin-bottom: 2.5rem;
+    }
+    .breadcrumb a { color: rgba(245,242,235,0.35); transition: color 0.2s; }
+    .breadcrumb a:hover { color: var(--paper); }
+    .breadcrumb__sep { opacity: 0.3; }
+    .breadcrumb__current { color: var(--accent); }
+
+    .course-hero__category {
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .course-hero__category::before {
+      content: '';
+      display: block;
+      width: 1.5rem; height: 1px;
+      background: var(--accent);
+    }
+
+    .course-hero__title {
+      font-family: var(--ff-serif);
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.25rem;
+    }
+
+    .course-hero__desc {
+      font-size: 0.95rem;
+      color: rgba(245,242,235,0.6);
+      line-height: 1.8;
+      max-width: 55ch;
+      margin-bottom: 2.5rem;
+    }
+
+    .course-hero__meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.82rem;
+      color: rgba(245,242,235,0.55);
+    }
+    .meta-item svg { width: 14px; height: 14px; flex-shrink: 0; opacity: 0.6; }
+    .meta-item strong { color: var(--paper); font-weight: 500; }
+
+    /* ── COURSE HERO RIGHT (CARD) ─────────────── */
+    .course-hero__right {
+      padding: 3rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .preview-thumb {
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      position: relative;
+    }
+
+    .preview-badge {
+      position: absolute;
+      top: 0.75rem; left: 0.75rem;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.6rem;
+    }
+
+    .preview-rating {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      color: rgba(245,242,235,0.5);
+    }
+    .preview-rating__stars { color: #f0a500; font-size: 0.85rem; }
+    .preview-rating__num { color: var(--paper); font-weight: 500; }
+
+    /* ── CONTENT AREA ─────────────────────────── */
+    .course-body {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      align-items: start;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    /* ── TABS ─────────────────────────────────── */
+    .course-main {
+      border-right: 1px solid var(--rule);
+    }
+
+    .tabs-bar {
+      display: flex;
+      border-bottom: 1px solid var(--rule);
+      position: sticky;
+      top: 0;
+      background: var(--paper);
+      z-index: 10;
+    }
+
+    .tab-btn {
+      padding: 1.25rem 2rem;
+      font-family: var(--ff-sans);
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn:hover { color: var(--ink); }
+    .tab-btn.active {
+      color: var(--ink);
+      border-bottom-color: var(--accent);
+    }
+
+    .tab-panel { display: none; padding: 3rem 4rem; }
+    .tab-panel.active { display: block; }
+
+    .tab-panel h3 {
+      font-family: var(--ff-serif);
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.25rem;
+    }
+
+    .tab-panel h4 {
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      margin-top: 2.5rem;
+    }
+
+    .tab-panel p {
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+      line-height: 1.8;
+    }
+
+    .learn-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+    .learn-list li {
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+      padding-left: 1.25rem;
+      position: relative;
+      line-height: 1.6;
+    }
+    .learn-list li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 0.8rem;
+    }
+
+    /* Curriculum */
+    .curriculum-meta {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 2rem;
+    }
+
+    .module {
+      border: 1px solid var(--rule);
+      margin-bottom: 0;
+    }
+    .module + .module { border-top: none; }
+
+    .module__header {
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      background: var(--paper-warm);
+      gap: 1rem;
+    }
+    .module__header:hover { background: #e5e0d4; }
+
+    .module__title {
+      font-size: 0.9rem;
+      font-weight: 500;
+      flex: 1;
+    }
+    .module__count {
+      font-family: var(--ff-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+    .module__toggle {
+      font-size: 1rem;
+      color: var(--ink-muted);
+      transition: transform 0.2s;
+      flex-shrink: 0;
+    }
+    .module.open .module__toggle { transform: rotate(45deg); }
+
+    .module__lessons {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+    }
+    .module.open .module__lessons { max-height: 1000px; }
+
+    .lesson {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.9rem 1.5rem;
+      border-top: 1px solid var(--rule);
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+    }
+    .lesson__num {
+      font-family: var(--ff-mono);
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+      min-width: 1.5rem;
+    }
+    .lesson__title { flex: 1; }
+    .lesson__dur {
+      font-family: var(--ff-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+
+    /* Instructor */
+    .instructor-card {
+      border: 1px solid var(--rule);
+      padding: 2.5rem;
+    }
+
+    .instructor-card__header {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .instructor-avatar {
+      width: 4rem; height: 4rem;
+      background: var(--ink);
+      color: var(--paper);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--ff-mono);
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .instructor-card__name {
+      font-family: var(--ff-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+    .instructor-card__role {
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .instructor-card__bio {
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+      line-height: 1.8;
+    }
+
+    /* Reviews */
+    .reviews-header {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 3rem;
+      align-items: center;
+      margin-bottom: 2.5rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .reviews-score {
+      text-align: center;
+    }
+    .reviews-score__num {
+      font-family: var(--ff-serif);
+      font-size: 4rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .reviews-score__stars { font-size: 1rem; color: #f0a500; margin: 0.35rem 0; }
+    .reviews-score__count { font-size: 0.75rem; color: var(--ink-muted); letter-spacing: 0.06em; text-transform: uppercase; }
+
+    .review-card {
+      border-bottom: 1px solid var(--rule);
+      padding: 1.75rem 0;
+    }
+    .review-card:first-child { padding-top: 0; }
+    .review-card:last-child { border-bottom: none; }
+
+    .review-card__header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+    }
+    .review-card__author {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .review-avatar {
+      width: 2.25rem; height: 2.25rem;
+      background: var(--paper-warm);
+      border: 1px solid var(--rule);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--ff-mono);
+      font-size: 0.65rem;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+    .review-card__name { font-size: 0.88rem; font-weight: 500; }
+    .review-card__role { font-size: 0.72rem; color: var(--ink-muted); margin-top: 0.1rem; }
+    .review-card__stars { font-size: 0.8rem; color: #f0a500; }
+    .review-card__text {
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+      line-height: 1.75;
+    }
+
+    /* ── SIDEBAR ──────────────────────────────── */
+    .course-sidebar {
+      padding: 3rem 2.5rem;
+      position: sticky;
+      top: 0;
+    }
+
+    .sidebar-price {
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 1.5rem;
+    }
+    .sidebar-price__current {
+      font-family: var(--ff-serif);
+      font-size: 2.5rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .sidebar-price__original {
+      font-family: var(--ff-mono);
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      text-decoration: line-through;
+      margin-left: 0.75rem;
+    }
+    .sidebar-price__discount {
+      display: inline-block;
+      margin-top: 0.5rem;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.5rem;
+    }
+
+    .sidebar-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .sidebar-status {
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      text-align: center;
+      padding: 0.5rem 0;
+    }
+
+    .sidebar-features {
+      border-top: 1px solid var(--rule);
+      padding-top: 1.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .sidebar-feature {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.65rem 0;
+      border-bottom: 1px solid var(--rule);
+      font-size: 0.82rem;
+    }
+    .sidebar-feature:last-child { border-bottom: none; }
+
+    .sidebar-feature__label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--ink-muted);
+    }
+    .sidebar-feature__label svg { width: 13px; height: 13px; opacity: 0.6; }
+    .sidebar-feature__value { font-weight: 500; font-family: var(--ff-mono); font-size: 0.78rem; }
+
+    .sidebar-guarantee {
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+      text-align: center;
+      margin-top: 1.25rem;
+      line-height: 1.6;
+    }
+
+    /* ── RELATED COURSES ──────────────────────── */
+    .related {
+      padding: 6rem 5rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      border: 1px solid var(--rule);
+      margin-top: 2.5rem;
+    }
+
+    .related-card {
+      padding: 2rem;
+      border-right: 1px solid var(--rule);
+      transition: background 0.2s;
+      cursor: pointer;
+    }
+    .related-card:hover { background: var(--paper-warm); }
+    .related-card:last-child { border-right: none; }
+    .related-card:nth-child(3n) { border-right: none; }
+
+    .related-card__cat {
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+      font-weight: 500;
+    }
+    .related-card__title {
+      font-family: var(--ff-serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 0.5rem;
+    }
+    .related-card__instructor {
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      margin-bottom: 1rem;
+    }
+    .related-card__footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1rem;
+      border-top: 1px solid var(--rule);
+    }
+    .related-card__rating { font-size: 0.75rem; color: var(--ink-soft); }
+    .related-card__price { font-family: var(--ff-mono); font-size: 0.85rem; }
+
+    /* ── FOOTER ───────────────────────────────── */
+    .footer {
+      padding: 4rem 5rem;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 4rem;
+    }
+    .footer__brand-name {
+      font-family: var(--ff-serif);
+      font-size: 1.5rem;
+      font-weight: 900;
+      margin-bottom: 1rem;
+    }
+    .footer__brand-desc {
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      line-height: 1.8;
+      max-width: 34ch;
+      margin-bottom: 1.5rem;
+    }
+    .footer__social { display: flex; gap: 0.75rem; }
+    .footer__social-link {
+      width: 2rem; height: 2rem;
+      border: 1px solid var(--rule);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+      transition: all 0.2s;
+    }
+    .footer__social-link:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    .footer__col-head {
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 1.25rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    .footer__col-links { list-style: none; }
+    .footer__col-links li { margin-bottom: 0.6rem; }
+    .footer__col-links a { font-size: 0.85rem; color: var(--ink-soft); transition: color 0.2s; }
+    .footer__col-links a:hover { color: var(--ink); }
+
+    .footer__bottom {
+      margin-left: 220px;
+      padding: 1.5rem 5rem;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+    .footer__bottom-links { display: flex; gap: 2rem; }
+    .footer__bottom-links a { color: var(--ink-muted); transition: color 0.2s; }
+    .footer__bottom-links a:hover { color: var(--ink); }
+
+    /* ── MOBILE ───────────────────────────────── */
+    @media (max-width: 1100px) {
+      .sidenav { display: none; }
+      .canvas { margin-left: 0; }
+      .footer__bottom { margin-left: 0; }
+      .course-hero { grid-template-columns: 1fr; }
+      .course-hero__right { display: none; }
+      .course-hero__left { padding: 3rem 2rem; }
+      .course-body { grid-template-columns: 1fr; }
+      .course-main { border-right: none; }
+      .tab-panel { padding: 2rem; }
+      .learn-list { grid-template-columns: 1fr; }
+      .reviews-header { grid-template-columns: 1fr; gap: 1.5rem; }
+      .course-sidebar { padding: 2rem; border-top: 1px solid var(--rule); }
+      .related { padding: 4rem 2rem; }
+      .related-grid { grid-template-columns: 1fr; }
+      .related-card { border-right: none; border-bottom: 1px solid var(--rule); }
+      .footer { grid-template-columns: 1fr 1fr; gap: 2rem; padding: 3rem 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SIDE NAV -->
+  <nav class="sidenav">
+    <a href="index.html">
+      <div class="sidenav__logo">Learnly</div>
+    </a>
+    <div class="sidenav__tagline">Learn Without Limits</div>
+    <ul class="sidenav__links">
+      <li><a href="index.html#hero"><span class="num">01</span> Home</a></li>
+      <li><a href="index.html#about"><span class="num">02</span> About</a></li>
+      <li><a href="index.html#categories"><span class="num">03</span> Categories</a></li>
+      <li><a href="index.html#courses" class="active"><span class="num">04</span> Courses</a></li>
+      <li><a href="index.html#how"><span class="num">05</span> How It Works</a></li>
+      <li><a href="index.html#testimonials"><span class="num">06</span> Testimonials</a></li>
+      <li><a href="index.html#faq"><span class="num">07</span> FAQ</a></li>
+    </ul>
+    <div class="sidenav__bottom">
+      <div>200+ courses<br>50+ instructors<br>25k+ learners</div>
+      <a href="#enroll-now" class="sidenav__cta">Enroll Now</a>
+    </div>
+  </nav>
+
+  <div class="canvas">
+
+    <!-- HERO BAND -->
+    <section class="course-hero" id="course-detail">
+      <div class="course-hero__left">
+        <div class="breadcrumb">
+          <a href="index.html">Home</a>
+          <span class="breadcrumb__sep">/</span>
+          <a href="index.html#courses">Courses</a>
+          <span class="breadcrumb__sep">/</span>
+          <span class="breadcrumb__current" id="course-breadcrumb-category">Development</span>
+        </div>
+
+        <div class="course-hero__category" id="course-hero-category">Development</div>
+        <h1 class="course-hero__title" id="course-title">Course Title</h1>
+        <p class="course-hero__desc" id="course-description">Course description will be loaded from the data source.</p>
+
+        <div class="course-hero__meta">
+          <div class="meta-item">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .587l3.668 7.431L24 9.75l-6 5.848 1.416 8.25L12 19.897l-7.416 3.951L6 15.598 0 9.75l8.332-1.732z"/></svg>
+            <span id="course-rating-meta"><strong>4.8</strong> (12,450 reviews)</span>
+          </div>
+          <div class="meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span id="course-enrolled-meta"><strong>18,320</strong> students</span>
+          </div>
+          <div class="meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span id="course-duration-meta"><strong>63</strong> hours</span>
+          </div>
+          <div class="meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7H14.5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            <span id="course-level-meta"><strong>Beginner</strong></span>
+          </div>
+          <div class="meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span id="course-instructor-meta">By <strong>Instructor</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="course-hero__right">
+        <div class="preview-thumb">
+          <div id="course-hero-thumbnail" style="font-size:3.5rem;">💻</div>
+          <span class="preview-badge" id="course-category-badge">Development</span>
+        </div>
+        <div class="preview-rating">
+          <span class="preview-rating__stars" id="course-preview-stars">★★★★★</span>
+          <span class="preview-rating__num" id="course-preview-rating">4.8</span>
+          <span>·</span>
+          <span id="course-preview-students">18.3K students</span>
+        </div>
+        <div style="font-size:0.82rem;color:rgba(245,242,235,0.4);line-height:1.6;">
+          Preview this course before enrolling. Full access after purchase.
+        </div>
+      </div>
+    </section>
+
+    <!-- BODY -->
+    <div class="course-body">
+
+      <!-- MAIN / TABS -->
+      <div class="course-main">
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn active" data-tab="overview" role="tab" aria-selected="true" onclick="switchTab(this, 'tab-overview')">Overview</button>
+          <button class="tab-btn" data-tab="curriculum" role="tab" aria-selected="false" onclick="switchTab(this, 'tab-curriculum')">Curriculum</button>
+          <button class="tab-btn" data-tab="instructor" role="tab" aria-selected="false" onclick="switchTab(this, 'tab-instructor')">Instructor</button>
+          <button class="tab-btn" data-tab="reviews" role="tab" aria-selected="false" onclick="switchTab(this, 'tab-reviews')">Reviews</button>
+        </div>
+
+        <!-- Overview -->
+        <div class="tab-panel active" id="tab-overview" role="tabpanel">
+          <h3>About This Course</h3>
+          <p id="overview-description">This hands-on course helps you build practical skills through structured lessons, guided projects, and real-world workflows. Designed for learners who want to go from zero to job-ready.</p>
+          <h4>What you will learn</h4>
+          <ul class="learn-list" id="overview-learnings">
+            <li>Build strong foundations from beginner to advanced topics</li>
+            <li>Apply concepts through practical exercises and mini projects</li>
+            <li>Develop a portfolio-ready project and earn a certificate</li>
+            <li>Understand real-world workflows used by professionals</li>
+            <li>Write clean, maintainable code following industry standards</li>
+            <li>Deploy your project and share it with the world</li>
+          </ul>
+        </div>
+
+        <!-- Curriculum -->
+        <div class="tab-panel" id="tab-curriculum" role="tabpanel">
+          <h3>Course Curriculum</h3>
+          <p class="curriculum-meta" id="curriculum-meta">0 modules · 0 lessons</p>
+          <div id="curriculum-list"></div>
+        </div>
+
+        <!-- Instructor -->
+        <div class="tab-panel" id="tab-instructor" role="tabpanel">
+          <h3>Your Instructor</h3>
+          <div class="instructor-card" style="margin-top:1.5rem;">
+            <div class="instructor-card__header">
+              <div class="instructor-avatar" id="instructor-avatar">AY</div>
+              <div>
+                <div class="instructor-card__name" id="instructor-name">Instructor Name</div>
+                <div class="instructor-card__role" id="instructor-role">Lead Instructor</div>
+              </div>
+            </div>
+            <p class="instructor-card__bio" id="instructor-bio">Passionate educator with extensive industry experience, focused on practical, project-based learning that translates directly to real-world careers.</p>
+          </div>
+        </div>
+
+        <!-- Reviews -->
+        <div class="tab-panel" id="tab-reviews" role="tabpanel">
+          <h3>Learner Reviews</h3>
+          <div class="reviews-header" style="margin-top:1.5rem;">
+            <div class="reviews-score">
+              <div class="reviews-score__num" id="reviews-score-num">4.8</div>
+              <div class="reviews-score__stars">★★★★★</div>
+              <div class="reviews-score__count" id="reviews-summary">12,450 ratings</div>
+            </div>
+            <div style="flex:1;">
+              <p style="font-size:0.88rem;color:var(--ink-soft);line-height:1.8;">Students consistently praise the course for its practical approach, clear explanations, and real-world project work that builds a portfolio-ready skillset.</p>
+            </div>
+          </div>
+          <div id="reviews-list">
+            <div class="review-card">
+              <div class="review-card__header">
+                <div class="review-card__author">
+                  <div class="review-avatar">SK</div>
+                  <div>
+                    <div class="review-card__name">Sarah Khan</div>
+                    <div class="review-card__role">Frontend Developer</div>
+                  </div>
+                </div>
+                <div class="review-card__stars">★★★★★</div>
+              </div>
+              <p class="review-card__text">Clear explanations and very practical projects. I was able to apply what I learned immediately in my new job.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIDEBAR -->
+      <aside class="course-sidebar" id="enroll-now">
+        <div class="sidebar-price">
+          <span class="sidebar-price__current" id="course-sidebar-price">$49.99</span>
+          <span class="sidebar-price__original" id="course-sidebar-original-price">$199.99</span>
+          <div><span class="sidebar-price__discount">75% off</span></div>
+        </div>
+
+        <div class="sidebar-actions">
+          <button class="btn-primary" id="course-enroll-btn" type="button">Enroll Now</button>
+          <button class="btn-ghost" id="course-wishlist-btn" type="button">Add to Wishlist</button>
+        </div>
+
+        <div class="sidebar-status" id="course-action-status">Not enrolled yet.</div>
+
+        <div class="sidebar-features">
+          <div class="sidebar-feature">
+            <span class="sidebar-feature__label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              Duration
+            </span>
+            <span class="sidebar-feature__value" id="sidebar-duration">63 hours</span>
+          </div>
+          <div class="sidebar-feature">
+            <span class="sidebar-feature__label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7H14.5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              Level
+            </span>
+            <span class="sidebar-feature__value" id="sidebar-level">Beginner</span>
+          </div>
+          <div class="sidebar-feature">
+            <span class="sidebar-feature__label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              Language
+            </span>
+            <span class="sidebar-feature__value" id="sidebar-language">English</span>
+          </div>
+          <div class="sidebar-feature">
+            <span class="sidebar-feature__label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6v6H9z"/></svg>
+              Certificate
+            </span>
+            <span class="sidebar-feature__value" id="sidebar-certificate">Included</span>
+          </div>
+          <div class="sidebar-feature">
+            <span class="sidebar-feature__label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              Students
+            </span>
+            <span class="sidebar-feature__value" id="sidebar-students">18.3K</span>
+          </div>
+          <div class="sidebar-feature">
+            <span class="sidebar-feature__label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+              Lessons
+            </span>
+            <span class="sidebar-feature__value" id="sidebar-lessons">0</span>
+          </div>
+        </div>
+
+        <p class="sidebar-guarantee">30-day money-back guarantee.<br>Full lifetime access included.</p>
+      </aside>
+    </div>
+
+    <!-- RELATED COURSES -->
+    <section class="related" id="related-courses">
+      <div class="section-label">Continue Learning</div>
+      <h2 style="font-family:var(--ff-serif);font-size:clamp(2rem,3vw,2.8rem);font-weight:700;letter-spacing:-0.02em;">Related Courses</h2>
+      <div class="related-grid" id="related-courses-grid">
+        <!-- populated by courses.js -->
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer">
+        <div>
+          <div class="footer__brand-name">Learnly</div>
+          <p class="footer__brand-desc">Empowering learners worldwide with accessible, high-quality education. Join our community and start your journey.</p>
+          <div class="footer__social">
+            <a href="#" class="footer__social-link" aria-label="Twitter">X</a>
+            <a href="#" class="footer__social-link" aria-label="LinkedIn">in</a>
+            <a href="#" class="footer__social-link" aria-label="YouTube">▶</a>
+            <a href="#" class="footer__social-link" aria-label="GitHub">gh</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer__col-head">Quick Links</div>
+          <ul class="footer__col-links">
+            <li><a href="index.html#hero">Home</a></li>
+            <li><a href="index.html#about">About</a></li>
+            <li><a href="index.html#courses">Courses</a></li>
+            <li><a href="index.html#how">How It Works</a></li>
+            <li><a href="index.html#testimonials">Success Stories</a></li>
+            <li><a href="index.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-head">Categories</div>
+          <ul class="footer__col-links">
+            <li><a href="index.html#courses">Web Development</a></li>
+            <li><a href="index.html#courses">UI/UX Design</a></li>
+            <li><a href="index.html#courses">Data Science</a></li>
+            <li><a href="index.html#courses">Business</a></li>
+            <li><a href="index.html#courses">Marketing</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-head">Stay Updated</div>
+          <p style="font-size:0.8rem;color:var(--ink-soft);line-height:1.7;margin-bottom:1rem;">Subscribe for the latest courses and platform updates.</p>
+          <form onsubmit="return false;" style="display:flex;flex-direction:column;gap:0.5rem;">
+            <input type="email" placeholder="Your email" style="padding:0.65rem 1rem;border:1px solid var(--rule);background:transparent;font-family:var(--ff-sans);font-size:0.82rem;outline:none;">
+            <button type="submit" class="btn-primary" style="cursor:pointer;">Subscribe</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 Learnly. All rights reserved.</span>
+        <div class="footer__bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Settings</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function switchTab(btn, panelId) {
+      document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+      document.getElementById(panelId).classList.add('active');
+    }
+  </script>
+
+  <script src="js/platform.js"></script>
+  <script src="js/courses.js"></script>
+  <script src="js/course-detail.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
